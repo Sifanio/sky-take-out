@@ -12,6 +12,10 @@ spring:
       url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
       username: ${sky.datasource.username}
       password: ${sky.datasource.password}
+      # 连接池健康检查：借出空闲连接前先验证，失效的静默丢弃换新，避免使用过期连接
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
 
 mybatis:
   #mapper配置文件
