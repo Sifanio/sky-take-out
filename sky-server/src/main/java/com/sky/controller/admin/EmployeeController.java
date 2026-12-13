@@ -105,4 +105,20 @@ public class EmployeeController {
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 员工启用禁用
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("员工启用禁用")
+    public Result startOrStop(@PathVariable Integer status,Long id)
+    {
+        log.info("员工启用禁用:{},{}",status,id);
+        employeeService.startOrStop(status,id);
+        return null;
+    }
+
 }
