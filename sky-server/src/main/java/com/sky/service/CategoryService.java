@@ -1,0 +1,17 @@
+package com.sky.service;
+
+import com.sky.dto.CategoryDTO;
+
+/**
+ * @author : yaosifan
+ * @date : 2026/12/13 16:13
+ * @description :
+ */
+public interface CategoryService {
+
+    /**
+     * 修改分类的接口
+     * @param categoryDTO
+     */
+    void update(CategoryDTO categoryDTO);
+}

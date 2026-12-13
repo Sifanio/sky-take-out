@@ -35,7 +35,11 @@ public interface EmployeeMapper {
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
 
     /**
-     * 根据主键修改状态
+     * 1.根据主键修改状态
+     * @param employee
+     */
+    /**
+     * 2.根据id修改员工的数据，SQL写在映射文件EmployeeMapper.xml中
      * @param employee
      */
     void update(Employee employee);
@@ -52,5 +56,5 @@ public interface EmployeeMapper {
      * 根据id修改员工的数据，SQL写在映射文件EmployeeMapper.xml中
      * @param employee
      */
-    void updateById(Employee employee);
+//    void updateById(Employee employee);
 }
