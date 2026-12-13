@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.StatusConstant;
 import com.sky.context.BaseContext;
 import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
@@ -59,5 +60,44 @@ public class CategoryServiceImpl implements CategoryService {
         List<Category> records = page.getResult();
 
         return new PageResult(total,records);
+    }
+
+    /**
+     * 菜品启用禁用
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        Category category = new Category();
+        category.setId(id);
+        category.setStatus(status);
+
+        categoryMapper.update(category);
+    }
+
+    /**
+     * 新增分类
+     * @param categoryDTO
+     */
+    @Override
+    public void save(CategoryDTO categoryDTO) {
+
+        Category category = new Category();
+        //对象属性拷贝
+        BeanUtils.copyProperties(categoryDTO, category);
+
+        //配置status
+        category.setStatus(StatusConstant.ENABLE);
+
+        //设置当前记录的创建时间和修改时间
+
+        category.setCreateTime(LocalDateTime.now());
+        category.setUpdateTime(LocalDateTime.now());
+        //设置当前记录创建人id和修改人id
+        category.setCreateUser(BaseContext.getCurrentId());
+        category.setUpdateUser(BaseContext.getCurrentId());
+
+        categoryMapper.insert(category);
     }
 }

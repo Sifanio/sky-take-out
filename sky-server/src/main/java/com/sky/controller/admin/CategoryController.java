@@ -49,4 +49,26 @@ public class CategoryController {
         PageResult pageResult = categoryService.pageQuery(categoryPageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 菜品启用禁用
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("菜品启用禁用")
+    public Result startOrStop(@PathVariable Integer status,Long id){
+        log.info("菜品启用禁用:id{},status:{}",id,status);
+        categoryService.startOrStop(status,id);
+        return Result.success();
+    }
+    @PostMapping
+    @ApiOperation("新增分类")
+    public Result save(@RequestBody CategoryDTO categoryDTO){
+        log.info("新增分类:{}",categoryDTO);
+        System.out.println("当前线程的id:"+Thread.currentThread().getId());
+        categoryService.save(categoryDTO);
+        return Result.success();
+    }
 }
