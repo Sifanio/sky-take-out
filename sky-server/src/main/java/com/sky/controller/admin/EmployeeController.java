@@ -116,9 +116,34 @@ public class EmployeeController {
     @ApiOperation("员工启用禁用")
     public Result startOrStop(@PathVariable Integer status,Long id)
     {
-        log.info("员工启用禁用:{},{}",status,id);
+        log.info("员工启用禁用:id{},status:{}",id,status);
         employeeService.startOrStop(status,id);
-        return null;
+        return Result.success();
     }
 
+    /**
+     * 根据id进行查询
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询员工")
+    public Result getById(@PathVariable Long id){
+        log.info("根据id查询编辑员工:{}",id);
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    /**
+     * 根据id修改用户的信息
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("根据id更新用户的信息")
+    public Result updateById(@RequestBody EmployeeDTO employeeDTO){
+        log.info("需要修改的数据是:{}",employeeDTO);
+        employeeService.updateById(employeeDTO);
+        return Result.success();
+    }
 }

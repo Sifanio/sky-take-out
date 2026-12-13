@@ -34,4 +34,17 @@ public interface EmployeeService {
      * @param id
      */
     void startOrStop(Integer status, Long id);
+
+    /**
+     * 根据id进行查询编辑的员工
+     * @param id
+     * @return
+     */
+    Employee getById(Long id);
+
+    /**
+     * 根据id修改对应员工数据
+     * @param employeeDTO
+     */
+    void updateById(EmployeeDTO employeeDTO);
 }
