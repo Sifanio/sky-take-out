@@ -6,6 +6,7 @@ import com.sky.entity.Employee;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 @Mapper
 public interface EmployeeMapper {
@@ -47,4 +48,23 @@ public interface EmployeeMapper {
      */
     @Select("select * from employee where id = #{id}")
     Employee selectById(Long id);
+
+    /**
+     * 根据id修改员工的数据
+     * @param employee
+     */
+    @Update("<script>" +
+            "update employee" +
+            "<set>" +
+            "<if test='name != null'>name = #{name},</if>" +
+            "<if test='username != null'>username = #{username},</if>" +
+            "<if test='phone != null'>phone = #{phone},</if>" +
+            "<if test='sex != null'>sex = #{sex},</if>" +
+            "<if test='idNumber != null'>id_number = #{idNumber},</if>" +
+            "<if test='updateTime != null'>update_time = #{updateTime},</if>" +
+            "<if test='updateUser != null'>update_user = #{updateUser},</if>" +
+            "</set>" +
+            "where id = #{id}" +
+            "</script>")
+    void updateById(Employee employee);
 }
