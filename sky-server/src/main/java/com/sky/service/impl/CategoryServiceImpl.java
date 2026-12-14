@@ -3,7 +3,6 @@ package com.sky.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.StatusConstant;
-import com.sky.context.BaseContext;
 import com.sky.dto.CategoryDTO;
 import com.sky.dto.CategoryPageQueryDTO;
 import com.sky.entity.Category;
@@ -14,7 +13,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -37,10 +35,7 @@ public class CategoryServiceImpl implements CategoryService {
         //对象属性拷贝
         BeanUtils.copyProperties(categoryDTO, category);
 
-        //设置修改时间和修改人（编辑时不能动创建时间/创建人）
-        category.setUpdateTime(LocalDateTime.now());
-        category.setUpdateUser(BaseContext.getCurrentId());
-
+        //公共字段（修改时间、修改人）由AutoFillAspect切面自动填充
         categoryMapper.update(category);
     }
 
@@ -90,14 +85,7 @@ public class CategoryServiceImpl implements CategoryService {
         //配置status
         category.setStatus(StatusConstant.ENABLE);
 
-        //设置当前记录的创建时间和修改时间
-
-        category.setCreateTime(LocalDateTime.now());
-        category.setUpdateTime(LocalDateTime.now());
-        //设置当前记录创建人id和修改人id
-        category.setCreateUser(BaseContext.getCurrentId());
-        category.setUpdateUser(BaseContext.getCurrentId());
-
+        //公共字段（创建/修改时间、创建/修改人）由AutoFillAspect切面自动填充
         categoryMapper.insert(category);
     }
 
