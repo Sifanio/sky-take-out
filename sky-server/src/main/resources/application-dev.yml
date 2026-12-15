@@ -5,7 +5,8 @@ sky:
     port: 3306
     database: sky_take_out
     username: root
-    password: yao021216
+    #本地数据库密码同样放环境变量，不进公开仓库
+    password: ${DB_PASSWORD:}
   alioss:
     #真实密钥存放在本地环境变量中，仓库里只保留占位符（仓库是公开的，防止密钥泄露被盗用）
     endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
