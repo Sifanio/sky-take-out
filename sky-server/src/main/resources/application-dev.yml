@@ -6,3 +6,9 @@ sky:
     database: sky_take_out
     username: root
     password: yao021216
+  alioss:
+    #真实密钥存放在本地环境变量中，仓库里只保留占位符（仓库是公开的，防止密钥泄露被盗用）
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    bucket-name: ${OSS_BUCKET_NAME:sky-take-out-yaosifan}
