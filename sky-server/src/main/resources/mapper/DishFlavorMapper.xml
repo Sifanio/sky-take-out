@@ -6,9 +6,8 @@
     <!-- 批量插入口味：foreach遍历集合，拼成 (?,?,?),(?,?,?),(?,?,?) 的多行values，一条SQL插入n条数据 -->
     <insert id="insertBatch">
         insert into dish_flavor (dish_id, name, value) values
-        <foreach collection="list" item="df" separator=",">
+        <foreach collection="flavors" item="df" separator=",">
             (#{df.dishId}, #{df.name}, #{df.value})
         </foreach>
     </insert>
-
 </mapper>
